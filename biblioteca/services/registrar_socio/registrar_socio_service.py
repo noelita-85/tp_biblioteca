@@ -17,7 +17,9 @@ class RegistrarSocioService:
         socio = Socio.objects.create(
             nombre=nombre.strip(),
             apellido=apellido.strip(),
-            dni=dni_limpio
+            dni=dni_limpio,
+            email=None,
+            es_activo=True,
         )
         return socio
 

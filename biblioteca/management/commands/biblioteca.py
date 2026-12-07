@@ -115,11 +115,7 @@ class Command(BaseCommand):
 
             elif opcion == "4":
                 self.stdout.write("\n--- BÚSQUEDA DE SOCIOS ---")
-                busqueda = input("Ingrese nombre, apellido, DNI o ID de socio a buscar: ").strip()
-
-                if not busqueda:
-                    self.stdout.write(self.style.ERROR("El término de búsqueda no puede estar vacío."))
-                    continue
+                busqueda = input("Ingrese nombre, apellido, DNI o ID de socio (ENTER para ver todos): ").strip()
 
                 socios = BuscarSocioService.ejecutar(busqueda)
 
@@ -128,12 +124,12 @@ class Command(BaseCommand):
                 else:
                     self.stdout.write(self.style.SUCCESS(f"\nSe encontraron {socios.count()} socio(s):"))
                     for socio in socios:
-                        if hasattr(socio, 'get_estado_display'):
+                        if hasattr(socio, 'get_estado_display'):  # get_estado_display() devuelve la representación legible si el estado es ChoiceField en Django.
                             estado_texto = socio.get_estado_display()
                         elif hasattr(socio, 'activo'):
                             estado_texto = "Activo" if socio.activo else "Inactivo"
                         else:
-                            estado_texto = getattr(socio, 'estado', 'N/A')
+                            estado_texto = getattr(socio, 'estado', 'N/A')  # getattr() obtiene el atributo de forma segura con un valor por defecto.
 
                         id_mostrar = getattr(socio, 'id_socio', socio.id)
                         email_mostrar = getattr(socio, 'email', None) or 'N/A'
